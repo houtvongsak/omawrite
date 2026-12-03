@@ -1,7 +1,7 @@
 # Fork-local package for the personal branch; upstream packages Omawrite in omarchy-pkgs.
 
 pkgname=omawrite
-pkgver=0.7.5
+pkgver=0.7.9
 pkgrel=1
 pkgdesc='Dead-simple Markdown writing app built with Qt Quick (full-width fork)'
 arch=('x86_64' 'aarch64')
