@@ -79,11 +79,13 @@ public:
 
     Q_INVOKABLE void attachDocument(QObject *textDocument);
     Q_INVOKABLE void openDialog();
+    Q_INVOKABLE QString suggestedOpenDirectory() const;
     Q_INVOKABLE void open(const QUrl &url);
     void openOrStartFile(const QUrl &url);
     Q_INVOKABLE void save();
     Q_INVOKABLE void saveAsDialog();
     Q_INVOKABLE void saveAs(const QUrl &url);
+    Q_INVOKABLE void setStatus(const QString &status);
     Q_INVOKABLE void discardRecovery();
     Q_INVOKABLE void reloadFromDisk();
     Q_INVOKABLE void keepExternalVersion();
@@ -105,6 +107,7 @@ public:
     Q_INVOKABLE void setSearchHighlight(const QString &query, int currentMatchStart);
     Q_INVOKABLE QVariantList searchMatches(const QString &query) const;
     Q_INVOKABLE void replaceRange(int start, int end, const QString &text);
+    Q_INVOKABLE void replaceAll(const QString &query, const QString &replacement);
     Q_INVOKABLE bool insideFence(int position) const;
     Q_INVOKABLE QVariantMap windowGeometry() const;
     Q_INVOKABLE void saveWindowGeometry(int x, int y, int width, int height, bool maximized);
@@ -128,6 +131,7 @@ signals:
     void openDialogRequested();
     void saveDialogRequested(const QUrl &suggestedUrl);
     void saveSucceeded();
+    void fileOpened();
     void externalChangeDetected(bool deleted, bool locallyModified);
 
 private:
@@ -138,7 +142,6 @@ private:
     void setTextZoom(qreal zoom);
     void setFileUrl(const QUrl &url);
     void setModified(bool modified);
-    void setStatus(const QString &status);
     void saveTo(const QUrl &url);
     QUrl suggestedSaveUrl() const;
     QString currentDocumentText() const;
@@ -156,8 +159,8 @@ private:
     void clearRecovery();
     bool diskMatchesKnownContents() const;
     void reportExternalChange(bool deleted);
-    static bool savesUnchanged(const QByteArray &raw);
-    void setKnownFileContents(const QByteArray &contents, bool known);
+    void setKnownFileContents(const QByteArray &contents, const QString &text);
+    void clearKnownFileContents();
     void unwatchFiles();
     void watchCurrentFile();
     void checkWatchedFile();
